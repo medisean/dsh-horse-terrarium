@@ -1,0 +1,66 @@
+{
+  "name": "dsh-horse-terrarium",
+  "version": "0.1.0",
+  "description": "A cute cross-platform horse companion that visualizes DeepSeek Harness activity.",
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-slots"
+      ]
+    }
+  },
+  "scripts": {
+    "build:types": "tsc -p tsconfig.json",
+    "build:bundle": "tsdown",
+    "build": "npm run build:types && npm run build:bundle",
+    "test": "node --import tsx/esm --test test/*.test.js"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/client.js",
+    "lib/client.js.map",
+    "lib/types/**/*.d.ts",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@deepseek-ai/dsh-client-runtime": ">=0.1.0-rc.7",
+    "@deepseek-ai/dsh-client-ui-layout": ">=0.1.0-rc.7",
+    "@deepseek-ai/dsh-client-ui-slots": ">=0.1.0-rc.7",
+    "@deepseek-ai/cordis": ">=0.1.0-rc.7",
+    "react": "^18.2.0"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "link:../vendor/cordis",
+    "@deepseek-ai/dsh-client-runtime": "link:../packages/client/runtime",
+    "@deepseek-ai/dsh-client-ui-layout": "link:../packages/client/ui-layout",
+    "@deepseek-ai/dsh-client-ui-slots": "link:../packages/client/ui-slots",
+    "@types/react": "link:../node_modules/.pnpm/@types+react@18.3.31/node_modules/@types/react",
+    "react": "link:../node_modules/.pnpm/react@18.3.1/node_modules/react",
+    "tsdown": "link:../node_modules/tsdown",
+    "tsx": "link:../node_modules/tsx",
+    "typescript": "link:../node_modules/typescript"
+  }
+}
